@@ -1,0 +1,30 @@
+name: Apple Silicon build and tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - run: |
+          APP=release/Moye-darwin-arm64/Moye.app
+          lipo -verify_arch arm64 "$APP/Contents/MacOS/Moye"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          MOYE_APP_BINARY=1 MOYE_ELECTRON_BINARY="$PWD/$APP/Contents/MacOS/Moye" node test/e2e.mjs
+          ditto -c -k --keepParent "$APP" Moye-arm64.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Moye-Apple-Silicon
+          path: |
+            Moye-arm64.zip
+            test-output/*.png
