@@ -9,11 +9,13 @@ const out = resolve("test-output");
 await mkdir(out, { recursive: true });
 const temp = await mkdtemp(join(out, "fixture-"));
 const profile = join(temp, "profile");
-const file = join(temp, "海边手记.md");
+const folder = join(temp, "旅行笔记");
+await mkdir(folder);
+const file = join(folder, "海边手记.md");
 const bytes = await readFile("examples/海边手记.md", "utf8");
 await writeFile(file, bytes);
-await mkdir(join(temp, "assets"));
-await copyFile("examples/assets/moye.png", join(temp, "assets/moye.png"));
+await mkdir(join(folder, "assets"));
+await copyFile("examples/assets/moye.png", join(folder, "assets/moye.png"));
 const executablePath =
   process.env.MOYE_ELECTRON_BINARY || (await import("electron")).default;
 let app, page;
@@ -36,7 +38,7 @@ async function start() {
       ...process.env,
       MOYE_TEST_PROFILE: profile,
       MOYE_TEST_FILE: file,
-      MOYE_TEST_FOLDER: temp,
+      MOYE_TEST_FOLDER: folder,
       MOYE_TEST_CHOICES: "[0,0,2]",
     },
   });
@@ -55,6 +57,8 @@ const hit = (key) => page.keyboard.press(key);
 try {
   await start();
   await action("lang:zh");
+  await action("folder");
+  await page.locator(".tree-row.selected").waitFor();
   await page.getByRole("button", { name: "大纲", exact: true }).click();
   await page.locator(".cm-content").click();
   await page.locator(".cm-scroller").evaluate((e) => (e.scrollTop = 0));
@@ -77,16 +81,42 @@ try {
       return [style.borderTopWidth, style.boxShadow, style.backgroundColor];
     });
     assert.deepEqual(surface, ["0px", "none", "rgba(0, 0, 0, 0)"]);
-    if (id === "vue") {
-      for (const selector of ["#side", ".tree-row.selected", ".tabs .active"]) {
+    const checkNavigation = async () => {
+      for (const selector of [
+        "#side",
+        ".tree-row.selected",
+        ".tabs .active",
+        "#bar",
+        "#status",
+      ]) {
         const colors = await page.locator(selector).evaluate((el) => {
           const css = getComputedStyle(el);
           return [css.color, css.backgroundColor];
         });
-        for (const color of colors)
-          assert.equal(new Set(color.match(/\d+/g).slice(0, 3)).size, 1, color);
+        for (const color of colors) {
+          const rgb = color
+            .match(/[0-9.]+/g)
+            .slice(0, 3)
+            .map(Number);
+          const limit =
+            id === "claudette"
+              ? 12
+              : ["github", "vue", "whitey"].includes(id)
+                ? 0
+                : 5;
+          assert.ok(
+            Math.max(...rgb) - Math.min(...rgb) <= limit,
+            id + " " + selector + " " + color,
+          );
+        }
       }
-    }
+    };
+    await checkNavigation();
+    await page.getByRole("button", { name: "文件", exact: true }).click();
+    await page.locator(".tree-row.selected").waitFor();
+    await checkNavigation();
+    await page.screenshot({ path: join(out, "journal-" + id + "-files.png") });
+    await page.getByRole("button", { name: "大纲", exact: true }).click();
     if (id === "claudette") {
       assert.equal(
         await page

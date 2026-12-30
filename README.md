@@ -27,7 +27,7 @@ Light is Moye’s default design. The other layouts adapt these gallery referenc
 | [Cursor Style](https://theme.typora.io/theme/cursor-style/) | Wide Inter column, light headings, Garamond quotations and fine code borders |
 | [Claudette](https://theme.typora.io/theme/claudette/) | Warm ivory sidebar, white writing area, Source Serif 4 headings, terracotta accents and fine rules |
 | [Esther Paper](https://theme.typora.io/theme/Esther-Inspired/) | Spaced headings, two-color markers, quotation cards and window-style code blocks |
-| [GitHub](https://theme.typora.io/theme/Github/) | Open Sans, ruled headings, bordered tables and neutral quotes |
+| [GitHub](https://theme.typora.io/theme/Github/) | System sans with Open Sans fallback, ruled headings, striped tables and neutral quotes |
 | [Newsprint](https://theme.typora.io/theme/Newsprint/) | Narrow PT Serif column, inset quotations and horizontal table rules |
 | [Whitey](https://theme.typora.io/theme/Whitey/) | Centered Vollkorn headings, short section rules and italic subheadings |
 | [Vue](https://theme.typora.io/theme/Vue/) | Neutral gray sidebar, white canvas and green accents on links and quote rules |

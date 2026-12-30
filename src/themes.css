@@ -15,7 +15,7 @@
 /* Moye's own styles, with typography and palettes inspired by the reference themes. */
 [data-theme="cursor"] {
   --paper: #f7f7f4;
-  --side: #efeee9;
+  --side: #eeeeeb;
   --ink: #2d2c28;
   --muted: #6d655a;
   --edge: #ddd9cf;
@@ -54,7 +54,7 @@
 }
 [data-theme="esther"] {
   --paper: #fffdf8;
-  --side: #f5f1e5;
+  --side: #f5f4f1;
   --ink: #303344;
   --muted: #6f695a;
   --edge: #eae5d6;
@@ -72,26 +72,28 @@
 }
 [data-theme="github"] {
   --paper: #fff;
-  --side: #f6f8fa;
-  --ink: #28313b;
-  --muted: #57606a;
-  --edge: #dce1e6;
-  --accent: #1267ba;
-  --tint: #e3effc;
-  --code: #f8f8f8;
-  --body-font: "Open Sans", var(--sans);
-  --measure: 802px;
-  --leading: 1.6;
+  --side: #f7f7f7;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --edge: #d1d9e0;
+  --accent: #0969da;
+  --tint: #dcedff;
+  --code: #f6f8fa;
+  --body-font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", var(--sans);
+  --title-font: var(--body-font);
+  --measure: 784px;
+  --leading: 1.55;
   --heading-rule: 1px;
-  --syntax-keyword: #a12a42;
-  --syntax-function: #6148aa;
-  --title-font: "Open Sans", var(--sans);
-  --heading-weight: 700;
-  --heading-spacing: -0.018em;
+  --heading-weight: 600;
+  --heading-spacing: 0;
+  --syntax-keyword: #cf222e;
+  --syntax-number: #0550ae;
+  --syntax-function: #6639ba;
 }
 [data-theme="newsprint"] {
   --paper: #f8f6ef;
-  --side: #ede9df;
+  --side: #eeede9;
   --ink: #312a23;
   --muted: #5f5c54;
   --edge: #ccc6b7;
@@ -143,7 +145,7 @@
 }
 [data-theme="lapis"] {
   --paper: #fff;
-  --side: #f1f5fa;
+  --side: #f6f6f7;
   --ink: #333e50;
   --muted: #516980;
   --edge: #d7e4f2;
@@ -313,9 +315,10 @@
   }
 
   .render hr {
-    height: 3px;
-    width: 45%;
-    background: linear-gradient(90deg, #b9cce2, #f7dc66, #b9cce2);
+    height: 2px;
+    width: 25%;
+    margin: 16px auto;
+    background: #e3c676;
   }
   .grid th {
     background: #e9eef5;
@@ -325,36 +328,62 @@
 @scope ([data-theme=github]) to ([data-theme]) {
   .cm-line.h1 {
     font-size: 2em;
-    border-color: var(--edge);
+    margin-bottom: 0;
   }
   .cm-line.h2 {
     font-size: 1.5em;
-    padding-bottom: 0.25em !important;
-    border-color: #eee;
+  }
+  .cm-line:is(.h1, .h2) {
+    padding-bottom: 0.3em !important;
+    border-color: #d1d9e0b3;
+  }
+  .cm-line.h3 {
+    font-size: 1.25em;
+  }
+  .cm-line.h4 {
+    font-size: 1em;
+  }
+  .cm-line.h5 {
+    font-size: 0.875em;
+    color: var(--ink);
+  }
+  .cm-line.h6 {
+    font-size: 0.85em;
+    letter-spacing: 0;
   }
   .cm-line.quote-line {
-    border-left: 4px solid #dfe2e5;
-    color: #586270;
+    border-left: 0.25em solid var(--edge);
+    color: var(--muted);
   }
   .inline-code {
-    border: 1px solid #e7eaed;
-    border-radius: 3px;
+    padding: 0.2em 0.4em;
+    background: #818b981f;
+    border-radius: 6px;
+  }
+  .cm-line.code-line {
+    line-height: 1.5;
+    padding-inline: 16px !important;
+  }
+  .cm-line.code-start {
+    padding-top: 6px !important;
+  }
+  .token-string {
+    color: #0a3069;
+  }
+  .bullet {
+    color: var(--ink);
   }
   .grid th {
     background: white;
   }
-  .grid tr:nth-child(odd) td {
-    background: #f8f8f8;
+  .grid tr:nth-child(even) td {
+    background: var(--code);
   }
-  .cm-line.code-line {
-    border-radius: 0;
-    border-inline: 1px solid #e7eaed;
+  .grid input {
+    padding: 6px 13px;
   }
-  .cm-line.code-start {
-    border-top: 1px solid #e7eaed;
-  }
-  .cm-line.code-end {
-    border-bottom: 1px solid #e7eaed;
+  .render hr {
+    height: 4px;
   }
 }
 @scope ([data-theme=newsprint]) to ([data-theme]) {
@@ -437,18 +466,6 @@
   }
 }
 @scope ([data-theme=vue]) to ([data-theme]) {
-  #side {
-    --ink: #242424;
-    color: var(--ink);
-  }
-  .tabs > button.active {
-    box-shadow: none;
-    color: var(--ink);
-  }
-  .tree-row.selected {
-    color: var(--ink);
-    font-weight: 500;
-  }
   .cm-line.h1 {
     font-size: 2.08em;
     letter-spacing: -0.025em;
@@ -496,14 +513,13 @@
     line-height: 1.65;
   }
   .section-title {
-    background: #e6eef9;
+    background: #edf2f9;
     color: #345887;
     padding: 0.08em 0.44em;
     border-radius: 0.14em;
     box-decoration-break: clone;
   }
-  .cm-line.h3,
-  .strong {
+  .cm-line.h3 {
     color: var(--accent);
   }
   .cm-line.quote-line {
