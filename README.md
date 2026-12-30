@@ -18,7 +18,22 @@ Paste a supported bitmap to create a file in an `assets` folder beside the curre
 
 ## Themes
 
-Moye includes nine offline light presets: Light, Cursor Style, Claudette, Esther Paper, GitHub, Newsprint, Whitey, Vue, and Lapis. The presets are implemented for Moye and take inspiration from the [Typora Theme Gallery](https://theme.typora.io/). They use locally available fonts with fallbacks. Theme changes apply immediately, retain the open document and its undo history, and persist across restarts. Older dark and system theme settings map to Light.
+Moye includes nine offline light presets: Light, Cursor Style, Claudette, Esther Paper, GitHub, Newsprint, Whitey, Vue, and Lapis. The presets are implemented for Moye and take inspiration from the [Typora Theme Gallery](https://theme.typora.io/). Click the small split circle in the upper right to compare miniature documents. Click a card to apply its layout. Escape or a click outside the panel dismisses it. The previews use the same heading, quotation and inline styles as the editor. Theme changes apply immediately, retain the open document and its undo history, and persist across restarts. Older dark and system theme settings map to Light.
+
+Light is Moye’s default design. The other layouts adapt these gallery references to CodeMirror.
+
+| Reference | Document design |
+| --- | --- |
+| [Cursor Style](https://theme.typora.io/theme/cursor-style/) | Wide Inter column, light headings, Garamond quotations and fine code borders |
+| [Claudette](https://theme.typora.io/theme/claudette/) | Inset sheet, Source Serif 4 headings, terracotta accents and fine rules |
+| [Esther Paper](https://theme.typora.io/theme/Esther-Inspired/) | Spaced headings, two-color markers, quotation cards and window-style code blocks |
+| [GitHub](https://theme.typora.io/theme/Github/) | Open Sans, ruled headings, bordered tables and neutral quotes |
+| [Newsprint](https://theme.typora.io/theme/Newsprint/) | Narrow PT Serif column, inset quotations and horizontal table rules |
+| [Whitey](https://theme.typora.io/theme/Whitey/) | Centered Vollkorn headings, short section rules and italic subheadings |
+| [Vue](https://theme.typora.io/theme/Vue/) | Green callouts, orange inline code and striped tables |
+| [Lapis](https://theme.typora.io/theme/Lapis/) | Centered blue titles, filled section labels and Cantarell body text |
+
+Additional references include the [default theme sources](https://github.com/typora/typora-default-themes) and [Claudette screenshots](https://github.com/CookPiu/typora-theme-claudette). Latin font subsets ship locally via Fontsource with licenses in the build’s `licenses` directory. Chinese type uses system fonts, so exact glyphs and line breaks vary by machine.
 
 ## Shortcuts
 

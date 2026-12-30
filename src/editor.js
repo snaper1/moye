@@ -504,8 +504,15 @@ export function mountEditor(parent, hooks) {
               );
               return false;
             }
-            for (let n = line.number; n <= doc.lineAt(to).number; n++)
-              push(Decoration.line({ class: "code-line" }), doc.line(n).from);
+            const last = doc.lineAt(to).number;
+            for (let n = line.number; n <= last; n++) {
+              const start = n === line.number ? " code-start" : "";
+              const end = n === last ? " code-end" : "";
+              push(
+                Decoration.line({ class: "code-line" + start + end }),
+                doc.line(n).from,
+              );
+            }
             break;
           }
           case "CodeMark":
@@ -599,6 +606,7 @@ export function mountEditor(parent, hooks) {
                 Decoration.line({ class: "heading h" + name.at(-1) }),
                 line.from,
               );
+              if (name === "ATXHeading2") mark("section-title", from, to);
               const prefix = value.match(/^\s*#{1,6}[ \t]+/);
               if (prefix && !selectionTouches(state, line.from, line.to))
                 hide(from, from + prefix[0].length);

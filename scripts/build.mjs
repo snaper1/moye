@@ -32,3 +32,13 @@ await writeFile(
     main: "main.cjs",
   }),
 );
+
+await mkdir("dist/licenses", { recursive: true });
+const { dependencies } = JSON.parse(await readFile("package.json", "utf8"));
+for (const pkg of Object.keys(dependencies)) {
+  if (pkg.startsWith("@fontsource/"))
+    await copyFile(
+      "node_modules/" + pkg + "/LICENSE",
+      "dist/licenses/" + pkg.split("/")[1] + ".txt",
+    );
+}

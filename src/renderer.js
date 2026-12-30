@@ -181,6 +181,7 @@ function renderChrome() {
     title,
     node("span", "grow"),
     button(t("查找与替换", "Find and replace"), () => action("find"), "find"),
+    themeButton(),
     button(t("文档操作", "Document actions"), showMenu, "more"),
   );
   bar.firstChild.append(mark, node("span", "", "Moye"));
@@ -200,7 +201,6 @@ function showMenu() {
     [t("打开文件…", "Open file…"), "open"],
     [t("保存", "Save"), "save"],
     [t("重命名…", "Rename…"), "rename"],
-    [t("主题…", "Themes…"), "themes"],
     ["简体中文", "lang:zh"],
     ["English", "lang:en"],
     [t("跟随系统语言", "System language"), "lang:system"],
@@ -460,53 +460,74 @@ async function rename() {
   d.showModal();
   input.select();
 }
-function showThemes() {
-  const dialog = $("dialog");
-  const title = node("h2", "", t("主题", "Themes"));
-  title.id = "theme-title";
+function themeButton() {
+  $("theme-panel")?.remove();
+  const label = t("主题", "Themes");
+  const panel = node("div", "theme-picker");
+  panel.id = "theme-panel";
+  panel.popover = "auto";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", label);
+  const trigger = node("button", "theme-trigger");
+  trigger.title = label;
+  trigger.setAttribute("aria-label", label);
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.popoverTargetElement = panel;
   const buttons = node("div", "theme-grid");
   for (const { id, name } of themes) {
-    const selected = themeId(config.theme) === id;
     const tile = button(
       name,
-      async () => {
-        await action("theme:" + id);
-        dialog.close();
+      () => {
+        panel.hidePopover();
+        editor.view.focus();
+        return action("theme:" + id);
       },
       null,
       "theme-option",
     );
-    tile.setAttribute("aria-pressed", String(selected));
-    tile.dataset.theme = id;
-    const swatch = node("span", "theme-swatch");
-    swatch.append(
-      node("span", "theme-sample", "Aa"),
-      node("span", "theme-lines"),
+    tile.dataset.id = id;
+    const preview = node("span", "theme-preview");
+    preview.dataset.theme = id;
+    preview.setAttribute("aria-hidden", "true");
+    const section = node("span", "cm-line heading h2");
+    section.append(node("span", "section-title", t("第一章", "Chapter one")));
+    const copy = node("span", "cm-line", t("沿着海岸，翻开", "Explore the "));
+    copy.append(
+      node("span", "md-link", t("地图", "map")),
+      " · ",
+      node("span", "inline-code", "md"),
     );
-    tile.prepend(swatch);
+    preview.append(
+      node("span", "cm-line heading h1", t("海边手记", "Field notes")),
+      section,
+      copy,
+      node(
+        "span",
+        "cm-line quote-line",
+        t("听见潮声。", "Listen to the tide."),
+      ),
+    );
+    tile.prepend(preview);
     buttons.append(tile);
   }
-  const close = button(t("关闭", "Close"), () => dialog.close());
-  const controls = node("div", "dialog-actions");
-  controls.append(close);
-  dialog.classList.add("theme-picker");
-  dialog.setAttribute("aria-labelledby", title.id);
-  dialog.addEventListener(
-    "close",
-    () => {
-      dialog.classList.remove("theme-picker");
-      dialog.removeAttribute("aria-labelledby");
-    },
-    { once: true },
-  );
-  dialog.replaceChildren(title, buttons, controls);
-  dialog.showModal();
-  buttons.querySelector('[aria-pressed="true"]')?.focus();
+  panel.append(node("h2", "", label));
+  panel.onbeforetoggle = ({ newState }) => {
+    if (newState === "closed") return buttons.remove();
+    panel.append(buttons);
+    for (const tile of buttons.children) {
+      const active = tile.dataset.id === themeId(config.theme);
+      tile.setAttribute("aria-pressed", String(active));
+      tile.autofocus = active;
+    }
+  };
+  document.body.append(panel);
+  return trigger;
 }
 async function action(command) {
   if (command.includes(":")) {
     const [key, value] = command.split(":");
     if (key === "theme") {
+      $("theme-panel")?.hidePopover();
       config.theme = themeId(value);
       document.documentElement.dataset.theme = config.theme;
       editor.view.requestMeasure();
@@ -519,8 +540,6 @@ async function action(command) {
     return;
   }
   switch (command) {
-    case "themes":
-      return showThemes();
     case "new":
       return switchFile(null);
     case "open":

@@ -144,19 +144,40 @@ try {
   );
   console.log("Markdown renderers and byte-exact save passed");
   const backgrounds = new Map();
-  const openThemes = async () => {
-    await page
-      .getByRole("button", { name: "Document actions", exact: true })
-      .click();
-    await page.getByRole("button", { name: "Themes…", exact: true }).click();
-  };
+  const trigger = page.getByRole("button", { name: "Themes", exact: true });
+  const openThemes = () => trigger.click();
   await openThemes();
-  await page.locator(".theme-grid button").last().waitFor();
-  assert.equal(await page.locator(".theme-grid button").count(), 9);
+  assert.equal(await page.locator(".theme-preview .quote-line").count(), 9);
+  await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(out, "theme-picker.png") });
-  await page.getByRole("button", { name: "Light", exact: false }).click();
-  for (const { id } of themes) {
-    await action("theme:" + id);
+  await hit("Escape");
+  await page.locator(".theme-picker").waitFor({ state: "hidden" });
+  const layouts = new Set();
+  for (const { id, name } of themes) {
+    await openThemes();
+    const tile = page
+      .locator(".theme-grid")
+      .getByRole("button", { name, exact: true });
+    const layout = (el) => {
+      const h = getComputedStyle(el.querySelector(".h1"));
+      const q = getComputedStyle(el.querySelector(".quote-line"));
+      return [
+        h.fontFamily,
+        h.fontSize,
+        h.fontWeight,
+        h.textAlign === "center",
+        q.fontStyle,
+        q.borderLeftStyle,
+        q.paddingTop,
+      ].join("|");
+    };
+    const expected = await tile.evaluate(layout);
+    await tile.click();
+    await page.locator(".theme-picker").waitFor({ state: "hidden" });
+    const actual = await page.locator("#editor").evaluate(layout);
+    assert.equal(actual, expected, id + " preview mismatch");
+    layouts.add(actual);
+    await page.evaluate(() => document.fonts.ready);
     await eventually(
       async () =>
         (await page.locator("html").getAttribute("data-theme")) === id,
@@ -176,8 +197,18 @@ try {
     await page.screenshot({ path: join(out, "theme-" + id + ".png") });
   }
   assert.equal(backgrounds.get("light") === backgrounds.get("lapis"), false);
-  assert.ok(new Set(backgrounds.values()).size >= 7);
+  assert.equal(layouts.size, themes.length);
   await action("lang:zh");
+  await page.getByRole("button", { name: "主题", exact: true }).click();
+  assert.equal(
+    await page
+      .locator(".theme-option[aria-pressed=true]")
+      .getAttribute("data-id"),
+    "lapis",
+  );
+  await page.screenshot({ path: join(out, "theme-picker-zh.png") });
+  await page.locator("#filename").click();
+  await page.locator(".theme-picker").waitFor({ state: "hidden" });
   await page.getByRole("button", { name: "大纲", exact: true }).click();
   await page
     .getByRole("button", { name: "In the margins", exact: true })
