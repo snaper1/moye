@@ -30,7 +30,7 @@ Light is Moye’s default design. The other layouts adapt these gallery referenc
 | [GitHub](https://theme.typora.io/theme/Github/) | Open Sans, ruled headings, bordered tables and neutral quotes |
 | [Newsprint](https://theme.typora.io/theme/Newsprint/) | Narrow PT Serif column, inset quotations and horizontal table rules |
 | [Whitey](https://theme.typora.io/theme/Whitey/) | Centered Vollkorn headings, short section rules and italic subheadings |
-| [Vue](https://theme.typora.io/theme/Vue/) | Green callouts, orange inline code and striped tables |
+| [Vue](https://theme.typora.io/theme/Vue/) | Neutral gray sidebar, white canvas and green accents on links and quote rules |
 | [Lapis](https://theme.typora.io/theme/Lapis/) | Centered blue titles, filled section labels and Cantarell body text |
 
 Additional references include the [default theme sources](https://github.com/typora/typora-default-themes) and [Claudette screenshots](https://github.com/CookPiu/typora-theme-claudette). Latin font subsets ship locally via Fontsource with licenses in the build’s `licenses` directory. Chinese type uses system fonts, so exact glyphs and line breaks vary by machine.

@@ -77,6 +77,16 @@ try {
       return [style.borderTopWidth, style.boxShadow, style.backgroundColor];
     });
     assert.deepEqual(surface, ["0px", "none", "rgba(0, 0, 0, 0)"]);
+    if (id === "vue") {
+      for (const selector of ["#side", ".tree-row.selected", ".tabs .active"]) {
+        const colors = await page.locator(selector).evaluate((el) => {
+          const css = getComputedStyle(el);
+          return [css.color, css.backgroundColor];
+        });
+        for (const color of colors)
+          assert.equal(new Set(color.match(/\d+/g).slice(0, 3)).size, 1, color);
+      }
+    }
     if (id === "claudette") {
       assert.equal(
         await page

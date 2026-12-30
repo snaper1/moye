@@ -124,18 +124,18 @@
   --title-font: Vollkorn, var(--book);
 }
 [data-theme="vue"] {
-  --paper: #ffffff;
-  --side: #f2f7f5;
-  --ink: #34465a;
-  --muted: #51695f;
-  --edge: #d9e9df;
-  --accent: #197e58;
-  --tint: #e0f3e8;
-  --code: #f8f8f8;
-  --body-font: var(--sans);
-  --measure: 772px;
-  --heading-rule: 0px;
-  --quote-fill: #f0f9f5;
+  --paper: #fff;
+  --side: #f7f7f7;
+  --ink: #363b42;
+  --headline: #222932;
+  --muted: #696969;
+  --edge: #e7e7e7;
+  --accent: #414141;
+  --tint: #eaeaea;
+  --code: #f6f7f8;
+  --body-font: Inter, var(--sans);
+  --title-font: Inter, var(--sans);
+  --measure: 732px;
   --syntax-keyword: #4964a3;
   --title-rule: 0px;
   --leading: 1.78;
@@ -437,34 +437,49 @@
   }
 }
 @scope ([data-theme=vue]) to ([data-theme]) {
+  #side {
+    --ink: #242424;
+    color: var(--ink);
+  }
+  .tabs > button.active {
+    box-shadow: none;
+    color: var(--ink);
+  }
+  .tree-row.selected {
+    color: var(--ink);
+    font-weight: 500;
+  }
   .cm-line.h1 {
-    font-size: 2.15em;
+    font-size: 2.08em;
+    letter-spacing: -0.025em;
   }
   .cm-line.h2 {
-    font-size: 1.5em;
+    font-size: 1.44em;
     font-weight: 600;
-    padding-left: 0.62em !important;
-    background: linear-gradient(#42b883, #42b883) left 78%/3px 0.94em no-repeat;
+  }
+  .cm-line.h3 {
+    font-size: 1.14em;
+    font-weight: 600;
   }
   .md-link {
-    font-weight: 600;
-    text-decoration: none;
+    color: #187854;
+    text-decoration-color: #97c9b5;
   }
   .inline-code {
-    color: #a64d1e;
-    background: #f8f8f8;
+    color: #585b62;
   }
   .cm-line.quote-line {
-    border-left: 4px solid #42b983;
-    color: var(--ink);
-    padding: 0.5em 1em !important;
+    border-left: 2px solid #42b883;
+    color: #5a646e;
+    padding: 0.16em 1em !important;
   }
   .grid :is(th, td) {
     border: 0;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--edge);
   }
   .grid th {
-    background: #edf6f1;
+    background: transparent;
+    color: var(--headline);
   }
   .grid tr:nth-child(even) td {
     background: #fafafa;
