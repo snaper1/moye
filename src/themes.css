@@ -1,0 +1,136 @@
+/* Moye's own styles, with typography and palettes inspired by the reference themes. */
+[data-theme="cursor"] {
+  --paper: #f7f6f2;
+  --chrome: #f0efea;
+  --side: #eeece6;
+  --ink: #272622;
+  --muted: #6d655a;
+  --edge: #ddd9cf;
+  --accent: #a44728;
+  --tint: #f0dfd1;
+  --code: #eeece6;
+  --body-font: var(--sans);
+  --measure: 730px;
+  --heading-weight: 560;
+  --syntax-keyword: #843b72;
+  --syntax-number: #995234;
+}
+[data-theme="claudette"] {
+  --paper: #fbf6ef;
+  --chrome: #f6eee4;
+  --side: #f2e9de;
+  --ink: #372c28;
+  --muted: #7b6257;
+  --edge: #e5d5c8;
+  --accent: #9e4937;
+  --tint: #f1ded3;
+  --code: #f2e8dd;
+  --body-font: var(--sans);
+  --title-font: var(--serif);
+  --measure: 700px;
+  --heading-weight: 600;
+  --heading-spacing: 0;
+  --quote-fill: #f7ede3;
+  --syntax-keyword: #8b4775;
+}
+[data-theme="esther"] {
+  --paper: #f8f4e8;
+  --chrome: #f3eddf;
+  --side: #eee7d7;
+  --ink: #34382e;
+  --muted: #6f695a;
+  --edge: #e1d8c4;
+  --accent: #4a6849;
+  --tint: #e6e8d7;
+  --code: #f1ebdc;
+  --body-font: "Songti SC", "Noto Serif CJK SC", var(--serif);
+  --title-font: var(--serif);
+  --measure: 720px;
+  --leading: 1.84;
+  --heading-spacing: 0.01em;
+  --quote-fill: #efe9db;
+}
+[data-theme="github"] {
+  --paper: #fff;
+  --chrome: #f6f8fa;
+  --side: #f1f4f7;
+  --ink: #24292f;
+  --muted: #57606a;
+  --edge: #d0d7de;
+  --accent: #0969da;
+  --tint: #ddf0ff;
+  --code: #f2f5f8;
+  --body-font: var(--sans);
+  --measure: 790px;
+  --leading: 1.6;
+  --heading-rule: 1px;
+  --syntax-keyword: #a12a42;
+  --syntax-function: #6148aa;
+}
+[data-theme="newsprint"] {
+  --paper: #f4f1e8;
+  --chrome: #eae6dc;
+  --side: #e8e4d8;
+  --ink: #242321;
+  --muted: #5f5c54;
+  --edge: #ccc6b7;
+  --accent: #752d27;
+  --tint: #e9ddd1;
+  --code: #ebe7db;
+  --title-font: var(--serif);
+  --measure: 690px;
+  --heading-weight: 700;
+  --heading-spacing: -0.025em;
+  --title-rule: 3px;
+  --leading: 1.72;
+}
+[data-theme="whitey"] {
+  --paper: #fff;
+  --chrome: #fafafa;
+  --side: #f6f6f6;
+  --ink: #353535;
+  --muted: #666;
+  --edge: #dedede;
+  --accent: #484848;
+  --tint: #ededed;
+  --code: #f3f3f3;
+  --body-font: var(--sans);
+  --measure: 665px;
+  --heading-weight: 480;
+  --heading-spacing: -0.015em;
+  --leading: 1.76;
+  --title-rule: 0px;
+}
+[data-theme="vue"] {
+  --paper: #fafffc;
+  --chrome: #f4faf6;
+  --side: #edf6ef;
+  --ink: #253747;
+  --muted: #51695f;
+  --edge: #d9e9df;
+  --accent: #187650;
+  --tint: #e0f3e8;
+  --code: #edf6f1;
+  --body-font: var(--sans);
+  --measure: 765px;
+  --heading-rule: 1px;
+  --quote-fill: #edf8f1;
+  --syntax-keyword: #4964a3;
+}
+[data-theme="lapis"] {
+  --paper: #f7fbff;
+  --chrome: #eff6fc;
+  --side: #eaf2fa;
+  --ink: #27354b;
+  --muted: #516980;
+  --edge: #d7e4f2;
+  --accent: #235fa4;
+  --tint: #e0edfc;
+  --code: #eaf2fd;
+  --body-font: var(--sans);
+  --measure: 760px;
+  --heading-spacing: -0.015em;
+  --quote-fill: #edf5fe;
+  --syntax-keyword: #7544a6;
+  --syntax-number: #99553e;
+}

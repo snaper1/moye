@@ -1,3 +1,4 @@
+import { themes } from "../src/themes.mjs";
 import assert from "node:assert/strict";
 import { _electron as electron } from "playwright-core";
 import { mkdir, mkdtemp, writeFile, readFile } from "node:fs/promises";
@@ -142,20 +143,40 @@ try {
     "Backspace merged content across a table",
   );
   console.log("Markdown renderers and byte-exact save passed");
-  await page.screenshot({ path: join(out, "english-light.png") });
-  const light = await page
-    .locator("main")
-    .evaluate((el) => getComputedStyle(el).backgroundColor);
-  await action("theme:dark");
-  await eventually(
-    async () =>
-      (await page
-        .locator("main")
-        .evaluate((el) => getComputedStyle(el).backgroundColor)) !== light,
-    "Background failed to change",
-  );
-  await page.screenshot({ path: join(out, "english-dark.png") });
-  await action("theme:light");
+  const backgrounds = new Map();
+  const openThemes = async () => {
+    await page
+      .getByRole("button", { name: "Document actions", exact: true })
+      .click();
+    await page.getByRole("button", { name: "Themes…", exact: true }).click();
+  };
+  await openThemes();
+  await page.locator(".theme-grid button").last().waitFor();
+  assert.equal(await page.locator(".theme-grid button").count(), 9);
+  await page.screenshot({ path: join(out, "theme-picker.png") });
+  await page.getByRole("button", { name: "Light", exact: false }).click();
+  for (const { id } of themes) {
+    await action("theme:" + id);
+    await eventually(
+      async () =>
+        (await page.locator("html").getAttribute("data-theme")) === id,
+      "Theme did not apply: " + id,
+    );
+    const palette = await page.locator("main").evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { color: style.backgroundColor, scheme: style.colorScheme };
+    });
+    backgrounds.set(id, palette.color);
+    assert.equal(palette.scheme, "light");
+    const rgb = palette.color.match(/\d+/g).slice(0, 3).map(Number);
+    assert.ok(
+      rgb.every((channel) => channel >= 225),
+      id + " has a dark paper",
+    );
+    await page.screenshot({ path: join(out, "theme-" + id + ".png") });
+  }
+  assert.equal(backgrounds.get("light") === backgrounds.get("lapis"), false);
+  assert.ok(new Set(backgrounds.values()).size >= 7);
   await action("lang:zh");
   await page.getByRole("button", { name: "大纲", exact: true }).click();
   await page
@@ -188,6 +209,12 @@ try {
   );
   assert.equal(await input.inputValue(), "中文");
   await hit("Enter");
+  await action("theme:newsprint");
+  await eventually(
+    async () =>
+      (await page.locator("html").getAttribute("data-theme")) === "newsprint",
+    "Theme failed to change after editing",
+  );
   await action("save");
   await eventually(
     async () => (await current()) === bytes.replace("Soft", "中文"),
@@ -302,6 +329,10 @@ try {
   await new Promise((r) => setTimeout(r, 350));
   await start();
   await page.getByText("Recovered unsaved changes", { exact: true }).waitFor();
+  assert.equal(
+    await page.locator("html").getAttribute("data-theme"),
+    "newsprint",
+  );
   await writeFile(file, "External editor\r\n");
   await action("save");
   await page.waitForTimeout(400);

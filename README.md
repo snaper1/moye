@@ -10,11 +10,15 @@ The development package uses an ad hoc signature. Apple notarization requires a 
 
 ## Writing
 
-Moye keeps one editable source document. Formatting appears in the same editor and expands near the caret. The bottom bar toggles full source mode. Switch the sidebar between Files and Outline, then click a heading to jump to it. Use View → Theme or View → Language to select a preference. Both default to the system setting.
+Moye keeps one editable source document. Formatting appears in the same editor and expands near the caret. The bottom bar toggles full source mode. Switch the sidebar between Files and Outline, then click a heading to jump to it. Use View → Theme or the in-window Themes picker to select a preset. Light is the default. View → Language defaults to the system language.
 
 Click a table cell to edit it. Tab moves forward and Shift+Tab moves backward. The toolbar adds or removes rows or columns, changes column alignment, or shows that table's source. Column and alignment changes can reformat that table. Cell and row changes preserve the rest of the document.
 
 Paste a supported bitmap to create a file in an `assets` folder beside the current Markdown document. The inserted reference uses a relative path. Save an untitled document first to give the image a destination.
+
+## Themes
+
+Moye includes nine offline light presets: Light, Cursor Style, Claudette, Esther Paper, GitHub, Newsprint, Whitey, Vue, and Lapis. The presets are implemented for Moye and take inspiration from the [Typora Theme Gallery](https://theme.typora.io/). They use locally available fonts with fallbacks. Theme changes apply immediately, retain the open document and its undo history, and persist across restarts. Older dark and system theme settings map to Light.
 
 ## Shortcuts
 
@@ -60,7 +64,7 @@ MOYE_ELECTRON_BINARY="$PWD/release/Moye-darwin-arm64/Moye.app/Contents/MacOS/Moy
 node test/e2e.mjs
 ```
 
-The tests create their own notes and profiles under `test-output/`. They capture light, dark and Chinese UI screenshots. The GitHub Actions workflow builds and tests both forms on an arm64 macOS runner. A Linux run requires an X display and can use `MOYE_ELECTRON_BINARY` to select an installed Electron runtime.
+The tests create their own notes and profiles under `test-output/`. They capture all nine light presets, the theme picker, and the Chinese interface. The GitHub Actions workflow builds and tests both forms on an arm64 macOS runner. A Linux run requires an X display and can use `MOYE_ELECTRON_BINARY` to select an installed Electron runtime.
 
 ## Known limitations
 

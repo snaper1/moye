@@ -194,7 +194,7 @@ export function mountEditor(parent, hooks) {
             const { default: mermaid } = await import("mermaid");
             mermaid.initialize({
               startOnLoad: false,
-              theme: hooks.dark() ? "dark" : "neutral",
+              theme: "neutral",
               securityLevel: "strict",
               htmlLabels: false,
               flowchart: { htmlLabels: false },
@@ -501,7 +501,6 @@ export function mountEditor(parent, hooks) {
                 to,
                 value.split("\n").slice(1, -1).join("\n"),
                 true,
-                { dark: hooks.dark() },
               );
               return false;
             }

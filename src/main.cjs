@@ -1,3 +1,4 @@
+const { themes, themeId } = require("./themes.mjs");
 const {
   app,
   BrowserWindow,
@@ -18,7 +19,7 @@ let win,
   folder = null,
   exit = false,
   dirty = false;
-let config = { lang: "system", theme: "system", autosave: false };
+let config = { lang: "system", theme: "light", autosave: false };
 const profile = (name) => path.join(root, name);
 const md = /\.(md|markdown|mdown|txt)$/i;
 const imageTypes = {
@@ -127,11 +128,12 @@ function menus() {
           item(t("全文源码", "Source Mode"), "source", "CmdOrCtrl+/"),
           {
             label: t("主题", "Theme"),
-            submenu: [
-              ["system", t("跟随系统", "System")],
-              ["light", t("浅色", "Light")],
-              ["dark", t("深色", "Dark")],
-            ].map(([k, label]) => item(label, "theme:" + k)),
+            submenu: themes.map(({ id, name }) => ({
+              label: name,
+              type: "radio",
+              checked: config.theme === id,
+              click: () => act("theme:" + id),
+            })),
           },
           {
             label: t("语言", "Language"),
@@ -348,12 +350,9 @@ const handlers = {
   settings(next) {
     config = {
       lang: ["system", "zh", "en"].includes(next.lang) ? next.lang : "system",
-      theme: ["system", "light", "dark"].includes(next.theme)
-        ? next.theme
-        : "system",
+      theme: themeId(next.theme),
       autosave: Boolean(next.autosave),
     };
-    nativeTheme.themeSource = config.theme;
     menus();
     return atomic(profile("settings.json"), JSON.stringify(config));
   },
@@ -380,13 +379,14 @@ app.whenReady().then(async () => {
       ...JSON.parse(await fs.readFile(profile("settings.json"), "utf8")),
     };
   } catch {}
-  nativeTheme.themeSource = config.theme;
+  config.theme = themeId(config.theme);
+  nativeTheme.themeSource = "light";
   win = new BrowserWindow({
     width: 1220,
     height: 870,
     minWidth: 675,
     minHeight: 480,
-    backgroundColor: nativeTheme.shouldUseDarkColors ? "#191917" : "#faf9f6",
+    backgroundColor: "#fdfcf9",
     title: "Moye",
     titleBarStyle: process.platform === "darwin" ? "hiddenInset" : "default",
     webPreferences: {

@@ -1,5 +1,6 @@
 import { build } from "esbuild";
-import { mkdir, copyFile, writeFile } from "node:fs/promises";
+import { mkdir, copyFile, readFile, writeFile } from "node:fs/promises";
+const { version } = JSON.parse(await readFile("package.json", "utf8"));
 await mkdir("dist", { recursive: true });
 const options = { bundle: true, logLevel: "warning", sourcemap: false };
 await build({
@@ -27,7 +28,7 @@ await writeFile(
   JSON.stringify({
     name: "moye",
     productName: "Moye",
-    version: "1.0.0",
+    version,
     main: "main.cjs",
   }),
 );
