@@ -2,15 +2,16 @@
 .theme-preview {
   color-scheme: light;
   --paper: #fdfcf9;
-  --chrome: #f8f7f3;
-  --side: #f2f0eb;
+  --chrome: var(--paper);
+  --side: #f3f5f0;
   --ink: #292722;
   --muted: #716e64;
   --edge: #e5e1d8;
   --accent: #456a55;
   --tint: #e6ece4;
   --code: #f1eee8;
-  --bar: 53px;
+  --bar: 48px;
+  --rail: 232px;
   --sans: -apple-system, BlinkMacSystemFont, "Noto Sans CJK SC", sans-serif;
   --serif:
     "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK SC", Georgia, serif;
@@ -83,10 +84,9 @@ svg {
 #bar {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 0 19px 0 86px;
+  gap: 8px;
+  padding: 0 16px 0 82px;
   background: var(--chrome);
-  border-bottom: 1px solid var(--edge);
   -webkit-app-region: drag;
 }
 #bar button,
@@ -103,6 +103,33 @@ svg {
   align-items: center;
   gap: 8px;
   white-space: nowrap;
+}
+body:not(.sidebar-off) :is(#bar, #status) {
+  background: linear-gradient(
+    to right,
+    var(--side) var(--rail),
+    var(--paper) var(--rail)
+  );
+}
+body:not(.sidebar-off) #bar .brand {
+  width: calc(var(--rail) - 134px);
+  flex: none;
+}
+body:not(.sidebar-off) #bar .file-title {
+  margin-left: 18px;
+}
+#bar .boundary {
+  display: none;
+}
+#bar .file-title svg {
+  display: none;
+}
+#bar .file-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+#bar .brand .app-mark {
+  display: none;
 }
 .brand {
   font-size: 15px;
@@ -150,12 +177,11 @@ svg {
   min-height: 0;
 }
 #side {
-  width: 223px;
+  width: var(--rail);
   flex: none;
   display: flex;
   flex-direction: column;
   background: var(--side);
-  border-right: 1px solid var(--edge);
 }
 .sidebar-off #side {
   display: none;
@@ -163,15 +189,15 @@ svg {
 .tabs {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 13px 11px 10px;
+  gap: 2px;
+  padding: 8px 12px 10px;
   color: var(--muted);
-  border-bottom: 1px solid var(--edge);
 }
 .tabs > button.active {
   color: var(--accent);
   font-weight: 650;
-  background: var(--tint);
+  box-shadow: inset 0 -2px var(--accent);
+  border-radius: 0;
 }
 .side-tools {
   display: flex;
@@ -181,7 +207,7 @@ svg {
   padding: 4px 5px;
 }
 .side-body {
-  padding: 12px 9px;
+  padding: 4px 12px;
   overflow: auto;
 }
 .side-empty {
@@ -206,6 +232,9 @@ svg {
   overflow-wrap: anywhere;
 }
 .tree-row {
+  min-height: 32px;
+  border-radius: 7px;
+  color: color-mix(in srgb, var(--ink) 75%, var(--side));
   width: 100%;
   justify-content: flex-start;
   min-width: 0;
@@ -247,12 +276,13 @@ main {
 }
 .cm-content {
   box-sizing: border-box !important;
-  padding: 52px max(35px, calc((100% - var(--measure)) / 2)) 40vh !important;
+  padding: 34px max(35px, calc((100% - var(--measure)) / 2)) 40vh !important;
   min-width: 0 !important;
   caret-color: var(--accent);
   overflow-wrap: anywhere;
 }
 .cm-line {
+  line-break: strict;
   padding: 0 !important;
 }
 .cm-focused .cm-selectionBackground,
@@ -283,11 +313,41 @@ main {
 .cm-line.h3 {
   font-size: 1.22em;
 }
-.cm-line.h4,
-.cm-line.h5,
-.cm-line.h6 {
-  font-size: 1.05em;
+.cm-line.h4 {
+  font-size: 1.1em;
+  font-weight: 600;
 }
+.cm-line.h5 {
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--muted);
+}
+.cm-line.h6 {
+  font: 600 0.88em/1.6 var(--sans);
+  color: var(--muted);
+  letter-spacing: 0.055em;
+}
+.cm-line.paragraph-gap {
+  line-height: 1.05;
+}
+.cm-line.heading + .paragraph-gap {
+  line-height: 0.76;
+}
+.cm-line.heading {
+  color: var(--headline, var(--ink));
+}
+.cm-line.heading:first-child {
+  padding-top: 0 !important;
+}
+.cm-line.task-line .bullet {
+  display: none;
+}
+.task input {
+  margin: 0 7px 0 0;
+  width: 15px;
+  height: 15px;
+}
+
 .strong {
   font-weight: 700;
 }
@@ -328,8 +388,11 @@ main {
 .task input {
   cursor: pointer;
   vertical-align: middle;
-  margin-left: 2px;
+
   accent-color: var(--accent);
+}
+.cm-line.code-start {
+  color: var(--muted);
 }
 .cm-line.code-line {
   background: var(--code);
@@ -375,6 +438,14 @@ main {
   padding: 6px 0;
   overflow: auto;
 }
+.mermaid .node rect {
+  fill: var(--code) !important;
+  stroke: color-mix(in srgb, var(--accent) 36%, var(--paper)) !important;
+  rx: 6px;
+}
+.mermaid .node text {
+  fill: var(--ink) !important;
+}
 .mermaid {
   text-align: center;
 }
@@ -417,6 +488,10 @@ main {
   padding: 3px 0;
   color: var(--muted);
   font-size: 11px;
+  opacity: 0;
+}
+.grid:is(:hover, :focus-within) .grid-tools {
+  opacity: 1;
 }
 .grid-tools button {
   min-height: 22px;
@@ -492,7 +567,6 @@ main {
   padding: 0 17px;
   gap: 14px;
   background: var(--chrome);
-  border-top: 1px solid var(--edge);
   font-size: 11px;
   color: var(--muted);
 }
@@ -579,8 +653,8 @@ dialog input {
   opacity: 1;
 }
 @media (max-width: 800px) {
-  #side {
-    width: 189px;
+  body {
+    --rail: 204px;
   }
   .cm-content {
     padding-left: 29px !important;
@@ -666,6 +740,7 @@ dialog input {
   gap: 9px;
   width: 100%;
   height: 246px;
+  border-left: 17px solid var(--side);
   zoom: 0.55;
   background: var(--paper);
   color: var(--ink);

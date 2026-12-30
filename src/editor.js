@@ -519,6 +519,7 @@ export function mountEditor(parent, hooks) {
             if (!selectionTouches(state, from, to)) hide(from, to);
             break;
           case "TaskMarker":
+            push(Decoration.line({ class: "task-line" }), line.from);
             replace("task", from, to, value, false, {
               locale: showLang("zh", "en"),
             });
@@ -624,6 +625,8 @@ export function mountEditor(parent, hooks) {
         tree.resolve(line.from, 1).name === "FencedCode"
       )
         continue;
+      if (!line.length)
+        push(Decoration.line({ class: "paragraph-gap" }), line.from);
       if (line.text.trim() === "$$") {
         let end = n + 1;
         while (end <= doc.lines && doc.line(end).text.trim() !== "$$") end++;

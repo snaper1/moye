@@ -1,3 +1,4 @@
+const { formatMenu } = require("./format.mjs");
 const { themes, themeId } = require("./themes.mjs");
 const {
   app,
@@ -114,12 +115,7 @@ function menus() {
       },
       {
         label: t("格式", "Format"),
-        submenu: [
-          item(t("加粗", "Bold"), "bold", "CmdOrCtrl+B"),
-          item(t("斜体", "Italic"), "italic", "CmdOrCtrl+I"),
-          item(t("链接", "Link"), "link", "CmdOrCtrl+K"),
-          item(t("插入表格", "Insert Table"), "table"),
-        ],
+        submenu: formatMenu(t, item),
       },
       {
         label: t("显示", "View"),

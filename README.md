@@ -25,7 +25,7 @@ Light is Moye’s default design. The other layouts adapt these gallery referenc
 | Reference | Document design |
 | --- | --- |
 | [Cursor Style](https://theme.typora.io/theme/cursor-style/) | Wide Inter column, light headings, Garamond quotations and fine code borders |
-| [Claudette](https://theme.typora.io/theme/claudette/) | Inset sheet, Source Serif 4 headings, terracotta accents and fine rules |
+| [Claudette](https://theme.typora.io/theme/claudette/) | Warm ivory sidebar, white writing area, Source Serif 4 headings, terracotta accents and fine rules |
 | [Esther Paper](https://theme.typora.io/theme/Esther-Inspired/) | Spaced headings, two-color markers, quotation cards and window-style code blocks |
 | [GitHub](https://theme.typora.io/theme/Github/) | Open Sans, ruled headings, bordered tables and neutral quotes |
 | [Newsprint](https://theme.typora.io/theme/Newsprint/) | Narrow PT Serif column, inset quotations and horizontal table rules |
@@ -34,6 +34,12 @@ Light is Moye’s default design. The other layouts adapt these gallery referenc
 | [Lapis](https://theme.typora.io/theme/Lapis/) | Centered blue titles, filled section labels and Cantarell body text |
 
 Additional references include the [default theme sources](https://github.com/typora/typora-default-themes) and [Claudette screenshots](https://github.com/CookPiu/typora-theme-claudette). Latin font subsets ship locally via Fontsource with licenses in the build’s `licenses` directory. Chinese type uses system fonts, so exact glyphs and line breaks vary by machine.
+
+## Sample document and formatting
+
+Open [海边手记.md](examples/海边手记.md) with its adjacent `assets` folder to compare all nine themes on the same bilingual field journal. It includes all six heading levels, inline styles, quotes, ordered and unordered lists, tasks, a table with three alignments, a rule, math, JavaScript, Mermaid and a local image. The editor, header and status bar share one continuous background. The narrow strip on each preview shows the sidebar color.
+
+The native **Format** menu works on the current selection or line. Select several lines to convert a list or apply headings in one undo step. Paragraph removes a leading block marker. Link and Image insert Markdown templates with editable destinations. Paste a bitmap to create a local image file automatically. Tables and horizontal rules are inserted after the current line. Hover over a table or focus a cell to reveal its tools.
 
 ## Shortcuts
 
@@ -45,6 +51,12 @@ Additional references include the [default theme sources](https://github.com/typ
 | ⌘F | Find and Replace |
 | ⌘Z / ⇧⌘Z | Undo / Redo |
 | ⌘B / ⌘I / ⌘K | Bold / Italic / Insert Link |
+| ⌘0 / ⌘1–6 | Paragraph / Headings 1–6 |
+| ⇧⌘X / ⌘E / ⇧⌘M | Strikethrough / Inline Code / Inline Math |
+| ⇧⌘I | Image template |
+| ⇧⌘7 / ⇧⌘8 / ⇧⌘9 | Numbered / Bulleted / Task List |
+| ⇧⌘. | Block Quote |
+| ⌥⌘C / ⌥⌘M / ⌥⌘T | Code Block / Math Block / Table |
 | ⌘/ | Toggle Source Mode |
 | ⇧⌘L | Toggle Sidebar |
 | ⌘W | Close Window |

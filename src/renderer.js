@@ -1,3 +1,4 @@
+import { formatChange } from "./format.mjs";
 import "./style.css";
 import "./themes.css";
 import { themes, themeId } from "./themes.mjs";
@@ -526,6 +527,27 @@ function themeButton() {
 async function action(command) {
   if (command.includes(":")) {
     const [key, value] = command.split(":");
+    if (key === "format") {
+      const view = editor.view;
+      if (
+        view.composing ||
+        document.activeElement.closest(".grid, .cm-search, dialog")
+      ) {
+        toast(
+          t("请先将光标放在正文中", "Place the cursor in the document first"),
+        );
+        return;
+      }
+      const spec = formatChange(view.state, value, t);
+      if (spec)
+        view.dispatch({
+          ...spec,
+          scrollIntoView: true,
+          userEvent: "input.format",
+        });
+      view.focus();
+      return;
+    }
     if (key === "theme") {
       $("theme-panel")?.hidePopover();
       config.theme = themeId(value);
@@ -591,18 +613,6 @@ async function action(command) {
     case "redo":
       redo(editor.view);
       editor.view.focus();
-      return;
-    case "bold":
-      editor.insert(t("文字", "text"), "**", "**");
-      return;
-    case "italic":
-      editor.insert(t("文字", "text"), "*", "*");
-      return;
-    case "link":
-      editor.insert(t("链接", "link"), "[", "](https://example.com)");
-      return;
-    case "table":
-      editor.insert("\n| A | B |\n| --- | --- |\n|   |   |\n");
       return;
     case "autosave":
       config.autosave = !config.autosave;

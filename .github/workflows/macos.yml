@@ -20,6 +20,7 @@ jobs:
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
           MOYE_APP_BINARY=1 MOYE_ELECTRON_BINARY="$PWD/$APP/Contents/MacOS/Moye" node test/e2e.mjs
+          MOYE_APP_BINARY=1 MOYE_ELECTRON_BINARY="$PWD/$APP/Contents/MacOS/Moye" node test/journal.mjs
           ditto -c -k --keepParent "$APP" Moye-arm64.zip
       - uses: actions/upload-artifact@v4
         if: always()
