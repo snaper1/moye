@@ -16,7 +16,7 @@ jobs:
       - run: npm run package
       - run: |
           APP=release/Moye-darwin-arm64/Moye.app
-          lipo -verify_arch arm64 "$APP/Contents/MacOS/Moye"
+          lipo "$APP/Contents/MacOS/Moye" -verify_arch arm64
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
           MOYE_APP_BINARY=1 MOYE_ELECTRON_BINARY="$PWD/$APP/Contents/MacOS/Moye" node test/e2e.mjs
